@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-layout">
+    <!-- Sidebar -->
+    {{ sidebar(user.role, 'club_info') }}
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Header -->
+        {{ header(user, 'Club ' ~ user.role|capitalize) }}
+
+        <!-- Content Area -->
+        <div class="content-wrapper">
+            <div class="page-title">
+                <h1>Club Information</h1>
+                <p>Learn more about our mission, objectives, and the people behind the club.</p>
+            </div>
+
+            <!-- About Section -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-info-circle"></i> About Smart Club Management System</h2>
+                </div>
+                <div
+                    style="background: rgba(15, 157, 88, 0.02); padding: 25px; border-radius: var(--border-radius); border-left: 4px solid var(--primary-color);">
+                    <p style="font-size: 15px; line-height: 1.8; color: var(--text-primary);">
+                        Smart Club Management System is a comprehensive digital ecosystem designed to manage all club activities efficiently and enhance student engagement. The club organizes professional workshops, 
+                        networking mixers, guest seminars, and collaborative community projects to help students build 
+                        diverse skill sets for their future careers.
+                    </p>
+                    <p class="info-note" style="margin-top: 20px;">
+                        This section is currently a placeholder and will be updated with official information about the
+                        campus club.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Mission & Objectives -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-bullseye"></i> Mission and Objectives</h2>
+                </div>
+                <ul class="objective-list">
+                    <li>Promote a culture of collaboration and inclusivity within the campus</li>
+                    <li>Help students develop leadership and professional skills</li>
+                    <li>Organize high-impact workshops, seminars, and networking events</li>
+                    <li>Encourage collaborative learning and peer mentorship</li>
+                    <li>Prepare students for professional life and diverse career opportunities</li>
+                </ul>
+                <p class="info-note">
+                    This section will be updated with the official mission and objectives of the club.
+                </p>
+            </div>
+
+            <!-- Team Section -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-users"></i> Club Team</h2>
+                </div>
+                <p class="info-note" style="margin-bottom: 20px;">
+                    Official club coordinators and members will be added here.
+                </p>
+
+                <div class="team-grid">
+                    <div class="team-card">
+                        <div class="team-avatar">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="team-name">Dr. Sanjay Kumar</div>
+                        <div class="team-role">Faculty Coordinator</div>
+                        <div class="team-dept">CSE Department</div>
+                    </div>
+
+                    <div class="team-card">
+                        <div class="team-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="team-name">Rahul Sharma</div>
+                        <div class="team-role">Club Leader</div>
+                        <div class="team-dept">CSE Department</div>
+                    </div>
+
+                    <div class="team-card">
+                        <div class="team-avatar">
+                            <i class="fas fa-user-cog"></i>
+                        </div>
+                        <div class="team-name">Sneha Reddy</div>
+                        <div class="team-role">Activity Coordinator</div>
+                        <div class="team-dept">IT Department</div>
+                    </div>
+
+                    <div class="team-card">
+                        <div class="team-avatar">
+                            <i class="fas fa-user-friends"></i>
+                        </div>
+                        <div class="team-name">Arjun Nair</div>
+                        <div class="team-role">Community Coordinator</div>
+                        <div class="team-dept">ECE Department</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}

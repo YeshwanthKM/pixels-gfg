@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Dashboard{% endblock %} - GFG Campus Club</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        /* AI Chat Widget Styles */
+        #ai-chat-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            font-family: 'Inter', sans-serif;
+        }
+
+        #chat-button {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        #chat-button:hover {
+            transform: scale(1.1);
+            background: var(--secondary-color);
+        }
+
+        #chat-window {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 350px;
+            height: 500px;
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            display: none;
+            flex-direction: column;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chat-header {
+            padding: 15px;
+            background: var(--primary-color);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: 15px;
+            font-size: 14px;
+            line-height: 1.4;
+            white-space: pre-wrap; /* Preserve line breaks and spaces */
+            word-wrap: break-word;
+        }
+
+        .message.user {
+            align-self: flex-end;
+            background: var(--primary-color);
+            color: white;
+            border-bottom-right-radius: 2px;
+        }
+
+        .message.ai {
+            align-self: flex-start;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border-bottom-left-radius: 2px;
+        }
+
+        .chat-input-area {
+            padding: 15px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            outline: none;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        .send-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .typing-indicator {
+            font-style: italic;
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 5px;
+            display: none;
+        }
+    </style>
+
+    {% macro sidebar(role, active_page='') %}
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2><i class="fas fa-code"></i> GFG Campus Club</h2>
+        </div>
+        <nav class="sidebar-nav">
+            {% if role == 'leader' %}
+            <a href="{{ url_for('leader_dashboard') }}"
+                class="nav-item {% if active_page == 'dashboard' %}active{% endif %}">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="{{ url_for('add_member') }}"
+                class="nav-item {% if active_page == 'add_member' %}active{% endif %}">
+                <i class="fas fa-user-plus"></i>
+                <span>Add Member</span>
+            </a>
+            <div class="nav-group">
+                <span class="nav-label">Community</span>
+                <a href="{{ url_for('leaderboard') }}"
+                    class="nav-item {% if active_page == 'leaderboard' %}active{% endif %}">
+                    <i class="fas fa-trophy"></i>
+                    <span>Leaderboard</span>
+                </a>
+                <a href="{{ url_for('blogs') }}" class="nav-item {% if active_page == 'blogs' %}active{% endif %}">
+                    <i class="fas fa-blog"></i>
+                    <span>Blog / Updates</span>
+                </a>
+                <a href="{{ url_for('club_info') }}"
+                    class="nav-item {% if active_page == 'club_info' %}active{% endif %}">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Club Information</span>
+                </a>
+            </div>
+            <a href="{{ url_for('events') }}" class="nav-item {% if active_page == 'events' %}active{% endif %}">
+                <i class="fas fa-calendar-alt"></i>
+                <span>Events</span>
+            </a>
+            <div class="nav-group">
+                <span class="nav-label">Learning</span>
+                <a href="{{ url_for('learning_resources') }}"
+                    class="nav-item {% if active_page == 'learning_resources' %}active{% endif %}">
+                    <i class="fas fa-book-open"></i>
+                    <span>Learning Resources</span>
+                </a>
+            </div>
+            <div class="nav-group">
+                <span class="nav-label">Projects</span>
+                <a href="{{ url_for('project_reviews') }}"
+                    class="nav-item {% if active_page == 'project_reviews' %}active{% endif %}">
+                    <i class="fas fa-tasks"></i>
+                    <span>Project Reviews</span>
+                </a>
+                <a href="{{ url_for('community_showcase') }}"
+                    class="nav-item {% if active_page == 'community_showcase' %}active{% endif %}">
+                    <i class="fas fa-project-diagram"></i>
+                    <span>Community Showcase</span>
+                </a>
+            </div>
+            <a href="{{ url_for('view_queries') }}"
+                class="nav-item {% if active_page == 'view_queries' %}active{% endif %}">
+                <i class="fas fa-question-circle"></i>
+                <span>View Queries</span>
+            </a>
+            {% else %}
+            <a href="{{ url_for('member_dashboard') }}"
+                class="nav-item {% if active_page == 'dashboard' %}active{% endif %}">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </a>
+            <div class="nav-group">
+                <span class="nav-label">Community</span>
+                <a href="{{ url_for('leaderboard') }}"
+                    class="nav-item {% if active_page == 'leaderboard' %}active{% endif %}">
+                    <i class="fas fa-trophy"></i>
+                    <span>Leaderboard</span>
+                </a>
+                <a href="{{ url_for('blogs') }}" class="nav-item {% if active_page == 'blogs' %}active{% endif %}">
+                    <i class="fas fa-blog"></i>
+                    <span>Blog / Updates</span>
+                </a>
+                <a href="{{ url_for('club_info') }}"
+                    class="nav-item {% if active_page == 'club_info' %}active{% endif %}">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Club Information</span>
+                </a>
+            </div>
+            <a href="{{ url_for('events') }}" class="nav-item {% if active_page == 'events' %}active{% endif %}">
+                <i class="fas fa-calendar-alt"></i>
+                <span>Events</span>
+            </a>
+            <div class="nav-group">
+                <span class="nav-label">Learning</span>
+                <a href="{{ url_for('learning_resources') }}"
+                    class="nav-item {% if active_page == 'learning_resources' %}active{% endif %}">
+                    <i class="fas fa-book-open"></i>
+                    <span>Learning Resources</span>
+                </a>
+            </div>
+            <div class="nav-group">
+                <span class="nav-label">Projects</span>
+                <a href="{{ url_for('submit_project') }}"
+                    class="nav-item {% if active_page == 'submit_project' %}active{% endif %}">
+                    <i class="fas fa-upload"></i>
+                    <span>Submit Project</span>
+                </a>
+                <a href="{{ url_for('my_submissions') }}"
+                    class="nav-item {% if active_page == 'my_submissions' %}active{% endif %}">
+                    <i class="fas fa-list-check"></i>
+                    <span>My Submissions</span>
+                </a>
+                <a href="{{ url_for('community_showcase') }}"
+                    class="nav-item {% if active_page == 'community_showcase' %}active{% endif %}">
+                    <i class="fas fa-project-diagram"></i>
+                    <span>Community Showcase</span>
+                </a>
+            </div>
+            <a href="{{ url_for('contact') }}" class="nav-item {% if active_page == 'contact' %}active{% endif %}">
+                <i class="fas fa-envelope"></i>
+                <span>Contact & Support</span>
+            </a>
+            {% endif %}
+        </nav>
+        <div class="sidebar-footer">
+            <a href="{{ url_for('logout') }}" class="nav-item" style="color: var(--error-color);">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+    {% endmacro %}
+
+    {% macro header(user, role_text) %}
+    <header class="top-header">
+        <div class="header-left">
+            <button class="mobile-toggle" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="search-bar"></div>
+        </div>
+        <div class="user-profile">
+            <button id="theme-toggle" class="theme-toggle" onclick="toggleTheme()">
+                <i class="fas fa-moon"></i>
+            </button>
+            <div class="user-info" style="text-align: right;">
+                <h4>{{ user.name }}</h4>
+                <p>{{ role_text }}</p>
+            </div>
+            <div class="avatar">
+                {{ user.name[0] }}
+            </div>
+        </div>
+    </header>
+    {% endmacro %}
+</head>
+
+<body class="{% block body_class %}dashboard-body{% endblock %}">
+    <script>
+        // Initial theme setup to prevent flicker
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="flash-messages">
+        {% for category, message in messages %}
+        <div class="flash-message {{ category }}">
+            {{ message }}
+            <button class="close-btn" onclick="this.parentElement.style.display='none'"><i
+                    class="fas fa-times"></i></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    <div id="mobile-overlay" class="mobile-overlay" onclick="toggleSidebar()"></div>
+
+    {% block content %}
+    <!-- Specific page content goes here -->
+    {% endblock %}
+
+
+    <!-- AI Chat Widget -->
+    {% if session.get('user') %}
+    <div id="ai-chat-widget">
+        <div id="chat-window">
+            <div class="chat-header">
+                <span><i class="fas fa-robot"></i> GFG Assistant</span>
+                <button onclick="toggleChat()" style="background:none; border:none; color:white; cursor:pointer;"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="chat-messages" class="chat-messages">
+                <div class="message ai">Hello! I'm your GFG Campus Club Assistant. How can I help you today? I can assist with coding, DSA, events, and club activities!</div>
+            </div>
+            <div id="typing-indicator" class="typing-indicator" style="padding: 0 15px;">Assistant is thinking...</div>
+            <form id="chat-form" class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Type a message..." autocomplete="off">
+                <button type="submit" class="send-btn"><i class="fas fa-paper-plane"></i></button>
+            </form>
+        </div>
+        <div id="chat-button" onclick="toggleChat()">
+            <i class="fas fa-comment-dots"></i>
+        </div>
+    </div>
+    {% endif %}
+
+    <script>
+        function toggleChat() {
+            const window = document.getElementById('chat-window');
+            window.style.display = window.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        const chatForm = document.getElementById('chat-form');
+        const chatInput = document.getElementById('chat-input');
+        const chatMessages = document.getElementById('chat-messages');
+        const typingIndicator = document.getElementById('typing-indicator');
+
+        chatForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const message = chatInput.value.trim();
+            if (!message) return;
+
+            // Add user message
+            addMessage(message, 'user');
+            chatInput.value = '';
+
+            // Show typing indicator
+            typingIndicator.style.display = 'block';
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            try {
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message })
+                });
+                
+                const data = await response.json();
+                typingIndicator.style.display = 'none';
+
+                if (data.response) {
+                    addMessage(data.response, 'ai');
+                } else {
+                    addMessage(data.error || 'Something went wrong.', 'ai');
+                }
+            } catch (error) {
+                typingIndicator.style.display = 'none';
+                addMessage('Failed to connect to assistant.', 'ai');
+            }
+        });
+
+        function addMessage(text, sender) {
+            const div = document.createElement('div');
+            div.className = `message ${sender}`;
+            div.textContent = text;
+            chatMessages.appendChild(div);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.querySelector('.sidebar');
+            const overlay = document.getElementById('mobile-overlay');
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+            document.body.style.overflow = sidebar.classList.contains('active') ? 'hidden' : 'auto';
+        }
+
+        // Auto-hide flash messages after 5 seconds
+        setTimeout(function () {
+            const flashes = document.querySelectorAll('.flash-message');
+            flashes.forEach(flash => {
+                flash.style.opacity = '0';
+                setTimeout(() => flash.remove(), 300);
+            });
+        }, 5000);
+    </script>
+</body>
+
+</html>

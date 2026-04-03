@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-layout">
+    <!-- Sidebar -->
+    {{ sidebar('member', 'dashboard') }}
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Header -->
+        {{ header(user, 'Club Member') }}
+
+        <!-- Content Area -->
+        <div class="content-wrapper">
+            <div class="page-title">
+                <h1>Hello, {{ user.name.split(' ')[0] }}! 👋</h1>
+                <p>Stay up to date with the latest activities and opportunities in your SCM System.</p>
+            </div>
+
+            <!-- Profile Overview (Using a content section) -->
+            <div class="content-section" style="border-left: 4px solid var(--primary-color);">
+                <div class="section-header" style="border-bottom: none; margin-bottom: 0; padding-bottom: 0;">
+                    <h2><i class="fas fa-user-circle"></i> Personal Profile</h2>
+                </div>
+                <div class="stats-grid" style="margin-top: 25px; margin-bottom: 0;">
+                    <div>
+                        <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 5px;">Full Name</p>
+                        <p style="font-weight: 500;">{{ user.name }}</p>
+                    </div>
+                    <div>
+                        <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 5px;">College Email</p>
+                        <p style="font-weight: 500;">{{ email }}</p>
+                    </div>
+                    <div>
+                        <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 5px;">Registration No.
+                        </p>
+                        <p style="font-weight: 500;">{{ user.reg_no }}</p>
+                    </div>
+                    <div>
+                        <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 5px;">Department</p>
+                        <p style="font-weight: 500;">{{ user.department }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Platform Features -->
+            <h2 style="font-size: 18px; margin-bottom: 25px; margin-top: 40px;">Explore Platform</h2>
+
+            <!-- Events Summary Card -->
+            <div class="content-section"
+                style="background: linear-gradient(135deg, rgba(66, 133, 244, 0.05) 0%, rgba(15, 157, 88, 0.05) 100%); margin-bottom: 40px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px;">
+                    <div style="display: flex; align-items: center; gap: 20px;">
+                        <div style="font-size: 30px; color: var(--secondary-color);">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div>
+                            <h3 style="margin: 0; font-size: 18px;">Upcoming Events</h3>
+                            <p style="margin: 5px 0 0; color: var(--text-secondary); font-size: 14px;">Browse and join
+                                the latest workshops and coding contests from the GFG Campus Club.</p>
+                        </div>
+                    </div>
+                    <a href="{{ url_for('events') }}" class="btn">View All Events <i class="fas fa-arrow-right"
+                            style="margin-left: 8px;"></i></a>
+                </div>
+            </div>
+
+            <div class="features-grid">
+
+                <!-- Community Features -->
+                <div class="feature-card">
+                    <i class="fas fa-chart-line feature-icon"></i>
+                    <h3>Community Hub</h3>
+                    <p>Track your event participation, compete on campus leaderboards, and read the latest tech blogs
+                        and club updates.</p>
+                    <a href="{{ url_for('leaderboard') }}" class="btn">Visit Community</a>
+                </div>
+
+                <!-- Contact & Support -->
+                <div class="feature-card">
+                    <i class="fas fa-headset feature-icon"></i>
+                    <h3>Contact & Support</h3>
+                    <p>Connect with core committee leaders, view official community links, and use our priority query
+                        support system.</p>
+                    <a href="{{ url_for('contact') }}" class="btn">Get Support</a>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}

@@ -1,0 +1,374 @@
+{% extends "base.html" %}
+
+{% block title %}Learning Resources{% endblock %}
+
+{% block content %}
+<div class="dashboard-layout">
+    <!-- Sidebar -->
+    {{ sidebar(role, 'learning_resources') }}
+
+    <!-- Main Content -->
+    <main class="main-content">
+        {{ header(user, 'Club ' ~ role|capitalize) }}
+
+        <div class="content-wrapper">
+            <div class="page-title">
+                <h1>📚 Learning Resources Hub</h1>
+                <p>Structured roadmaps and curated GeeksforGeeks resources to accelerate your coding journey.</p>
+            </div>
+
+            <!-- Topic Tabs -->
+            <div class="tab-container" style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 30px;">
+                <button class="tab-btn active" onclick="showTab('dsa')" id="tab-dsa">📊 DSA</button>
+                <button class="tab-btn" onclick="showTab('python')" id="tab-python">🐍 Python</button>
+                <button class="tab-btn" onclick="showTab('webdev')" id="tab-webdev">🌐 Web Dev</button>
+                <button class="tab-btn" onclick="showTab('java')" id="tab-java">☕ Java</button>
+                <button class="tab-btn" onclick="showTab('cpp')" id="tab-cpp">⚡ C/C++</button>
+            </div>
+
+            <!-- DSA Tab -->
+            <div id="tab-content-dsa" class="tab-content active">
+                <div class="content-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-sitemap"></i> Data Structures & Algorithms Roadmap</h2>
+                    </div>
+                    <p style="color: var(--text-secondary); margin-bottom: 25px;">Follow this structured path from beginner to advanced. Click any topic to access the GeeksforGeeks tutorial.</p>
+
+                    <div class="roadmap">
+                        <!-- Phase 1 -->
+                        <div class="roadmap-phase">
+                            <div class="phase-label">Phase 1 — Foundations</div>
+                            <div class="roadmap-items">
+                                <a href="https://www.geeksforgeeks.org/complexity-analysis-of-different-operations-in-binary-tree/" target="_blank" class="roadmap-item">
+                                    <span class="roadmap-num">1</span>
+                                    <div><strong>Time & Space Complexity</strong><br><small>Big O Notation, Analysis</small></div>
+                                    <i class="fas fa-external-link-alt" style="margin-left: auto; color: var(--primary-color);"></i>
+                                </a>
+                                <a href="https://www.geeksforgeeks.org/array-data-structure/" target="_blank" class="roadmap-item">
+                                    <span class="roadmap-num">2</span>
+                                    <div><strong>Arrays</strong><br><small>1D, 2D Arrays, Operations</small></div>
+                                    <i class="fas fa-external-link-alt" style="margin-left: auto; color: var(--primary-color);"></i>
+                                </a>
+                                <a href="https://www.geeksforgeeks.org/string-data-structure/" target="_blank" class="roadmap-item">
+                                    <span class="roadmap-num">3</span>
+                                    <div><strong>Strings</strong><br><small>Manipulation, Pattern Matching</small></div>
+                                    <i class="fas fa-external-link-alt" style="margin-left: auto; color: var(--primary-color);"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Phase 2 -->
+                        <div class="roadmap-phase">
+                            <div class="phase-label">Phase 2 — Linear Data Structures</div>
+                            <div class="roadmap-items">
+                                <a href="https://www.geeksforgeeks.org/data-structures/linked-list/" target="_blank" class="roadmap-item">
+                                    <span class="roadmap-num">4</span>
+                                    <div><strong>Linked Lists</strong><br><small>Singly, Doubly, Circular</small></div>
+                                    <i class="fas fa-external-link-alt" style="margin-left: auto; color: var(--primary-color);"></i>
+                                </a>
+                                <a href="https://www.geeksforgeeks.org/stack-data-structure/" target="_blank" class="roadmap-item">
+                                    <span class="roadmap-num">5</span>
+                                    <div><strong>Stacks</strong><br><small>LIFO, Applications</small></div>
+                                    <i class="fas fa-external-link-alt" style="margin-left: auto; color: var(--primary-color);"></i>
+                                </a>
+                                <a href="https://www.geeksforgeeks.org/queue-data-structure/" target="_blank" class="roadmap-item">
+                                    <span class="roadmap-num">6</span>
+                                    <div><strong>Queues</strong><br><small>FIFO, Deque, Priority Queue</small></div>
+                                    <i class="fas fa-external-link-alt" style="margin-left: auto; color: var(--primary-color);"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Phase 3 -->
+                        <div class="roadmap-phase">
+                            <div class="phase-label">Phase 3 — Non-Linear Data Structures</div>
+                            <div class="roadmap-items">
+                                <a href="https://www.geeksforgeeks.org/binary-tree-data-structure/" target="_blank" class="roadmap-item">
+                                    <span class="roadmap-num">7</span>
+                                    <div><strong>Trees</strong><br><small>Binary Tree, BST, AVL, Heaps</small></div>
+                                    <i class="fas fa-external-link-alt" style="margin-left: auto; color: var(--primary-color);"></i>
+                                </a>
+                                <a href="https://www.geeksforgeeks.org/graph-data-structure-and-algorithms/" target="_blank" class="roadmap-item">
+                                    <span class="roadmap-num">8</span>
+                                    <div><strong>Graphs</strong><br><small>BFS, DFS, Shortest Path</small></div>
+                                    <i class="fas fa-external-link-alt" style="margin-left: auto; color: var(--primary-color);"></i>
+                                </a>
+                                <a href="https://www.geeksforgeeks.org/hashing-data-structure/" target="_blank" class="roadmap-item">
+                                    <span class="roadmap-num">9</span>
+                                    <div><strong>Hashing</strong><br><small>Hash Maps, Collision Handling</small></div>
+                                    <i class="fas fa-external-link-alt" style="margin-left: auto; color: var(--primary-color);"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Phase 4 -->
+                        <div class="roadmap-phase">
+                            <div class="phase-label">Phase 4 — Algorithms</div>
+                            <div class="roadmap-items">
+                                <a href="https://www.geeksforgeeks.org/sorting-algorithms/" target="_blank" class="roadmap-item">
+                                    <span class="roadmap-num">10</span>
+                                    <div><strong>Sorting Algorithms</strong><br><small>Quick Sort, Merge Sort, Heap Sort</small></div>
+                                    <i class="fas fa-external-link-alt" style="margin-left: auto; color: var(--primary-color);"></i>
+                                </a>
+                                <a href="https://www.geeksforgeeks.org/binary-search/" target="_blank" class="roadmap-item">
+                                    <span class="roadmap-num">11</span>
+                                    <div><strong>Searching</strong><br><small>Binary Search and variants</small></div>
+                                    <i class="fas fa-external-link-alt" style="margin-left: auto; color: var(--primary-color);"></i>
+                                </a>
+                                <a href="https://www.geeksforgeeks.org/dynamic-programming/" target="_blank" class="roadmap-item">
+                                    <span class="roadmap-num">12</span>
+                                    <div><strong>Dynamic Programming</strong><br><small>Memoization, Tabulation, Classic DP</small></div>
+                                    <i class="fas fa-external-link-alt" style="margin-left: auto; color: var(--primary-color);"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Python Tab -->
+            <div id="tab-content-python" class="tab-content">
+                <div class="content-section">
+                    <div class="section-header">
+                        <h2><i class="fab fa-python"></i> Python Learning Path</h2>
+                    </div>
+                    <div class="roadmap">
+                        <div class="roadmap-phase">
+                            <div class="phase-label">Beginner</div>
+                            <div class="roadmap-items">
+                                <a href="https://www.geeksforgeeks.org/python-programming-language/" target="_blank" class="roadmap-item">
+                                    <span class="roadmap-num">1</span>
+                                    <div><strong>Python Basics</strong><br><small>Variables, Data Types, Operators</small></div>
+                                    <i class="fas fa-external-link-alt" style="margin-left: auto; color: var(--primary-color);"></i>
+                                </a>
+                                <a href="https://www.geeksforgeeks.org/python-functions/" target="_blank" class="roadmap-item">
+                                    <span class="roadmap-num">2</span>
+                                    <div><strong>Functions & Modules</strong><br><small>def, lambda, imports</small></div>
+                                    <i class="fas fa-external-link-alt" style="margin-left: auto; color: var(--primary-color);"></i>
+                                </a>
+                                <a href="https://www.geeksforgeeks.org/python-list/" target="_blank" class="roadmap-item">
+                                    <span class="roadmap-num">3</span>
+                                    <div><strong>Collections</strong><br><small>Lists, Tuples, Sets, Dicts</small></div>
+                                    <i class="fas fa-external-link-alt" style="margin-left: auto; color: var(--primary-color);"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="roadmap-phase">
+                            <div class="phase-label">Intermediate</div>
+                            <div class="roadmap-items">
+                                <a href="https://www.geeksforgeeks.org/python-oops-concepts/" target="_blank" class="roadmap-item">
+                                    <span class="roadmap-num">4</span>
+                                    <div><strong>OOP in Python</strong><br><small>Classes, Inheritance, Polymorphism</small></div>
+                                    <i class="fas fa-external-link-alt" style="margin-left: auto; color: var(--primary-color);"></i>
+                                </a>
+                                <a href="https://www.geeksforgeeks.org/file-handling-python/" target="_blank" class="roadmap-item">
+                                    <span class="roadmap-num">5</span>
+                                    <div><strong>File Handling & Exceptions</strong><br><small>Read/Write, try/except</small></div>
+                                    <i class="fas fa-external-link-alt" style="margin-left: auto; color: var(--primary-color);"></i>
+                                </a>
+                                <a href="https://www.geeksforgeeks.org/introduction-to-django/" target="_blank" class="roadmap-item">
+                                    <span class="roadmap-num">6</span>
+                                    <div><strong>Python Frameworks</strong><br><small>Flask, Django Intro</small></div>
+                                    <i class="fas fa-external-link-alt" style="margin-left: auto; color: var(--primary-color);"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Web Dev Tab -->
+            <div id="tab-content-webdev" class="tab-content">
+                <div class="content-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-globe"></i> Web Development Path</h2>
+                    </div>
+                    <div class="roadmap">
+                        <div class="roadmap-phase">
+                            <div class="phase-label">Frontend Basics</div>
+                            <div class="roadmap-items">
+                                <a href="https://www.geeksforgeeks.org/html-tutorials/" target="_blank" class="roadmap-item">
+                                    <span class="roadmap-num">1</span>
+                                    <div><strong>HTML</strong><br><small>Structure, Semantic Tags, Forms</small></div>
+                                    <i class="fas fa-external-link-alt" style="margin-left: auto; color: var(--primary-color);"></i>
+                                </a>
+                                <a href="https://www.geeksforgeeks.org/css-tutorial/" target="_blank" class="roadmap-item">
+                                    <span class="roadmap-num">2</span>
+                                    <div><strong>CSS</strong><br><small>Flexbox, Grid, Animations</small></div>
+                                    <i class="fas fa-external-link-alt" style="margin-left: auto; color: var(--primary-color);"></i>
+                                </a>
+                                <a href="https://www.geeksforgeeks.org/javascript/" target="_blank" class="roadmap-item">
+                                    <span class="roadmap-num">3</span>
+                                    <div><strong>JavaScript</strong><br><small>DOM, Events, ES6+, async/await</small></div>
+                                    <i class="fas fa-external-link-alt" style="margin-left: auto; color: var(--primary-color);"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="roadmap-phase">
+                            <div class="phase-label">Backend & Frameworks</div>
+                            <div class="roadmap-items">
+                                <a href="https://www.geeksforgeeks.org/reactjs/" target="_blank" class="roadmap-item">
+                                    <span class="roadmap-num">4</span>
+                                    <div><strong>React.js</strong><br><small>Components, State, Hooks</small></div>
+                                    <i class="fas fa-external-link-alt" style="margin-left: auto; color: var(--primary-color);"></i>
+                                </a>
+                                <a href="https://www.geeksforgeeks.org/nodejs/" target="_blank" class="roadmap-item">
+                                    <span class="roadmap-num">5</span>
+                                    <div><strong>Node.js</strong><br><small>Express, REST APIs</small></div>
+                                    <i class="fas fa-external-link-alt" style="margin-left: auto; color: var(--primary-color);"></i>
+                                </a>
+                                <a href="https://www.geeksforgeeks.org/sql-tutorial/" target="_blank" class="roadmap-item">
+                                    <span class="roadmap-num">6</span>
+                                    <div><strong>Databases</strong><br><small>SQL, MongoDB Basics</small></div>
+                                    <i class="fas fa-external-link-alt" style="margin-left: auto; color: var(--primary-color);"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Java Tab -->
+            <div id="tab-content-java" class="tab-content">
+                <div class="content-section">
+                    <div class="section-header">
+                        <h2><i class="fab fa-java"></i> Java Learning Path</h2>
+                    </div>
+                    <div class="roadmap">
+                        <div class="roadmap-phase">
+                            <div class="phase-label">Core Java</div>
+                            <div class="roadmap-items">
+                                <a href="https://www.geeksforgeeks.org/java/" target="_blank" class="roadmap-item">
+                                    <span class="roadmap-num">1</span>
+                                    <div><strong>Java Fundamentals</strong><br><small>Syntax, Variables, Data Types</small></div>
+                                    <i class="fas fa-external-link-alt" style="margin-left: auto; color: var(--primary-color);"></i>
+                                </a>
+                                <a href="https://www.geeksforgeeks.org/object-oriented-programming-oops-concept-in-java/" target="_blank" class="roadmap-item">
+                                    <span class="roadmap-num">2</span>
+                                    <div><strong>OOP Concepts</strong><br><small>Inheritance, Polymorphism, Encapsulation</small></div>
+                                    <i class="fas fa-external-link-alt" style="margin-left: auto; color: var(--primary-color);"></i>
+                                </a>
+                                <a href="https://www.geeksforgeeks.org/collections-in-java-2/" target="_blank" class="roadmap-item">
+                                    <span class="roadmap-num">3</span>
+                                    <div><strong>Collections Framework</strong><br><small>List, Map, Set, Queue</small></div>
+                                    <i class="fas fa-external-link-alt" style="margin-left: auto; color: var(--primary-color);"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- C/C++ Tab -->
+            <div id="tab-content-cpp" class="tab-content">
+                <div class="content-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-bolt"></i> C / C++ Learning Path</h2>
+                    </div>
+                    <div class="roadmap">
+                        <div class="roadmap-phase">
+                            <div class="phase-label">C Basics</div>
+                            <div class="roadmap-items">
+                                <a href="https://www.geeksforgeeks.org/c-programming-language/" target="_blank" class="roadmap-item">
+                                    <span class="roadmap-num">1</span>
+                                    <div><strong>C Fundamentals</strong><br><small>Syntax, Pointers, Memory</small></div>
+                                    <i class="fas fa-external-link-alt" style="margin-left: auto; color: var(--primary-color);"></i>
+                                </a>
+                                <a href="https://www.geeksforgeeks.org/c-plus-plus/" target="_blank" class="roadmap-item">
+                                    <span class="roadmap-num">2</span>
+                                    <div><strong>C++ Basics</strong><br><small>Classes, STL, Templates</small></div>
+                                    <i class="fas fa-external-link-alt" style="margin-left: auto; color: var(--primary-color);"></i>
+                                </a>
+                                <a href="https://www.geeksforgeeks.org/the-c-standard-template-library-stl/" target="_blank" class="roadmap-item">
+                                    <span class="roadmap-num">3</span>
+                                    <div><strong>STL Deep Dive</strong><br><small>Vectors, Maps, Algorithms</small></div>
+                                    <i class="fas fa-external-link-alt" style="margin-left: auto; color: var(--primary-color);"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<style>
+    .tab-btn {
+        padding: 10px 20px;
+        border: 2px solid var(--border-color);
+        border-radius: 8px;
+        background: var(--surface-color);
+        color: var(--text-primary);
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 500;
+        transition: all 0.2s;
+    }
+    .tab-btn:hover { border-color: var(--primary-color); color: var(--primary-color); }
+    .tab-btn.active { background: var(--primary-color); color: white; border-color: var(--primary-color); }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    .roadmap { display: flex; flex-direction: column; gap: 30px; }
+
+    .roadmap-phase {}
+
+    .phase-label {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--primary-color);
+        margin-bottom: 12px;
+        padding-left: 5px;
+        border-left: 3px solid var(--primary-color);
+        padding-left: 10px;
+    }
+
+    .roadmap-items { display: flex; flex-direction: column; gap: 10px; }
+
+    .roadmap-item {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 14px 18px;
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        background: var(--surface-color);
+        text-decoration: none;
+        color: var(--text-primary);
+        transition: all 0.2s;
+    }
+    .roadmap-item:hover {
+        border-color: var(--primary-color);
+        background: rgba(15, 157, 88, 0.05);
+        transform: translateX(5px);
+    }
+    .roadmap-item small { color: var(--text-secondary); font-size: 12px; }
+
+    .roadmap-num {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: var(--primary-color);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        font-weight: 700;
+        flex-shrink: 0;
+    }
+</style>
+
+<script>
+    function showTab(name) {
+        document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+        document.getElementById('tab-content-' + name).classList.add('active');
+        document.getElementById('tab-' + name).classList.add('active');
+    }
+</script>
+{% endblock %}

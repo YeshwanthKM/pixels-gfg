@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-layout">
+    <!-- Sidebar -->
+    {{ sidebar(role, 'events') }}
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Header -->
+        <!-- Top Header -->
+        {{ header(user, 'Club ' ~ role|capitalize) }}
+
+        <!-- Content Area -->
+        <div class="content-wrapper">
+            <div class="page-title" style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h1>Events Dashboard</h1>
+                    <p>Manage, track, and join upcoming club events and workshops.</p>
+                </div>
+                {% if role == 'leader' %}
+                <a href="{{ url_for('create_event') }}" class="btn">
+                    <i class="fas fa-plus" style="margin-right: 8px;"></i>Create New Event
+                </a>
+                {% endif %}
+            </div>
+
+            <div class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-calendar-check"></i> Upcoming Events</h2>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Event Title</th>
+                                <th>Date</th>
+                                <th>{% if role == 'leader' %}Host{% else %}Status{% endif %}</th>
+                                <th>Participants</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for event_id, event in events.items() %}
+                            <tr>
+                                <td><strong>{{ event.title }}</strong></td>
+                                <td>{{ event.date }}</td>
+                                <td>
+                                    {% if role == 'leader' %}
+                                    {{ event.host_email }}
+                                    {% else %}
+                                    {% if email in event.participants %}
+                                    <span class="badge"
+                                        style="background-color: rgba(15, 157, 88, 0.1); color: var(--primary-color);">Joined</span>
+                                    {% else %}
+                                    <span class="badge"
+                                        style="background-color: rgba(0, 0, 0, 0.05); color: var(--text-secondary);">Available</span>
+                                    {% endif %}
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <span class="badge"
+                                        style="background-color: rgba(33, 150, 243, 0.1); color: #2196F3;">
+                                        <i class="fas fa-users"></i> {{ event.participants|length }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="{{ url_for('view_event', event_id=event_id) }}" class="btn btn-secondary"
+                                        style="padding: 6px 12px; font-size: 12px; margin-right: 5px;">View Details</a>
+
+                                    {% if role == 'member' and email not in event.participants %}
+                                    <a href="{{ url_for('join_event', event_id=event_id) }}" class="btn"
+                                        style="padding: 6px 12px; font-size: 12px;">Join Event</a>
+                                    {% elif role == 'member' %}
+                                    <span class="badge"
+                                        style="background-color: rgba(15, 157, 88, 0.1); color: var(--primary-color);">Joined</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="5"
+                                    style="text-align: center; padding: 40px; color: var(--text-secondary);">
+                                    <i class="fas fa-calendar-times"
+                                        style="font-size: 48px; display: block; margin-bottom: 20px; opacity: 0.3;"></i>
+                                    No events scheduled at the moment.
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="content-section" style="margin-top: 40px;">
+                <div class="section-header">
+                    <h2><i class="fas fa-history"></i> {% if role == 'leader' %}Conducted Events{% else %}Participated
+                        Events{% endif %}</h2>
+                </div>
+
+                <div
+                    style="background-color: rgba(33, 150, 243, 0.05); border-left: 4px solid #2196F3; padding: 15px; margin-bottom: 25px; border-radius: 4px;">
+                    <p style="margin: 0; font-size: 14px; color: var(--text-primary);">
+                        <i class="fas fa-info-circle" style="margin-right: 8px; color: #2196F3;"></i>
+                        {% if role == 'leader' %}
+                        This section will track the events that you conduct. Event management tracking will be
+                        implemented in a future update.
+                        {% else %}
+                        This section will track the events that students participate in. Event participation tracking
+                        will be implemented in a future update.
+                        {% endif %}
+                    </p>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Event Name</th>
+                                <th>Date</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                             <tr>
+                                <td><strong>Coding Contest</strong></td>
+                                <td>February 10, 2026</td>
+                                <td>Competitive programming contest organized by the GFG Campus Club.</td>
+                            </tr>
+                             <tr>
+                                <td><strong>Git & GitHub Workshop</strong></td>
+                                <td>February 18, 2026</td>
+                                <td>Workshop on version control and GitHub collaboration for developers.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}
